@@ -97,7 +97,7 @@ recovery phrase · spare key · security key · Windows Hello ──────
         <tr><td>Security log, for a vault that is not open</td><td>age post-quantum</td><td>Written while the vault is locked, so only its public half is at hand</td></tr>
         <tr><td>Vault key files and metadata sidecars</td><td>ChaCha20-Poly1305 salted seal, bound to kind and place</td><td>The app holds the key; a sidecar moved to another file does not open</td></tr>
         <tr><td>Every database</td><td>SQLCipher with a raw 32-byte key</td><td>Random key, nothing to stretch</td></tr>
-        <tr><td>Credential export</td><td>KDBX 4 (KeePass), Bitwarden or Proton Pass, always encrypted</td><td>Your keys, in a password manager you already use</td></tr>
+        <tr><td>Credential export</td><td>KDBX 4 (KeePass), Bitwarden or Proton Pass, always encrypted</td><td>Your keys, in a password manager you already use (<a href="/docs/password-manager-export">more</a>)</td></tr>
         <tr><td>Update signatures</td><td>Ed25519 and SLH-DSA, both must pass</td><td>A forger must break both; SLH-DSA rests only on hash functions</td></tr>
       </tbody>
     </table>
