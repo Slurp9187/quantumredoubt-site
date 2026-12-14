@@ -1,0 +1,62 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base title="Bring your old encrypted files home" description="Gather years of scattered encrypted files into one vault, keep their old passwords as history, and upgrade each to its own 256-bit key.">
+  <h1>Bring your old encrypted files home</h1>
+  <p class="lead">
+    Quantum Redoubt started from a familiar mess: years of encrypted files scattered across
+    drives and folders, many sharing the same few passwords, many in formats that have aged
+    badly, and a password manager full of entries nobody could match to the right file.
+  </p>
+
+  <h2>What it does with an old file</h2>
+  <ol>
+    <li><strong>You add it and type its old password once.</strong> The app recognizes the format from the file itself.</li>
+    <li><strong>It opens the file and proves it is whole</strong> before anything is written.</li>
+    <li>
+      <strong>It stores the file again under a fresh key</strong>: 256 bits from the operating
+      system's secure random generator, its own and no other file's, in a current format (age
+      with its scrypt recipient by default). A file never moves to a weaker format by accident.
+    </li>
+    <li>
+      <strong>It keeps the old password as the file's password history</strong>, labeled with
+      what it opened and when. Copy it if a copy of the original somewhere else still needs it,
+      or forget it once nothing does.
+    </li>
+  </ol>
+  <p>
+    From then on you don't remember or look up anything per file. The app holds each file's key,
+    hands it to you in one click when you want it, and can export them all to your
+    <a href="/docs/password-manager-export">password manager</a>.
+  </p>
+
+  <h2>Formats it takes in</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Old file</th><th scope="col">What happens</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>AES Crypt, versions 0 to 3</td><td>Opened with its password; versions 0 to 2 come in as version 3 or your chosen format</td></tr>
+        <tr><td>age: passphrase, X25519, SSH or post-quantum keys</td><td>Opened with its passphrase or key and re-keyed; many old age files can be re-encrypted in one batch</td></tr>
+        <tr><td>Password-protected ZIP and 7z</td><td>Opened with the password and stored under a fresh key, or kept as they are</td></tr>
+        <tr><td>Password-protected Office and OpenDocument files, including Office 97–2003</td><td>Re-sealed in the current Office or OpenDocument encryption, stored under a fresh key, or kept exactly as they were</td></tr>
+        <tr><td>Password-protected PDF</td><td>Its password removed and the PDF stored under a fresh key, or kept as it is</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>When you need the original untouched</h2>
+  <p>
+    Some files must stay byte for byte as they were, for example one other people also open.
+    <strong>Preserve</strong> keeps the original exactly, wrapped inside a stored file under its
+    own fresh key, with its old password kept beside it so you can still hand the original out.
+  </p>
+
+  <h2>Nothing is lost on the way</h2>
+  <ul>
+    <li>Every format change that rewrites a document is read back and compared before it is kept.</li>
+    <li>A move to a weaker format needs your confirmation, is logged, and is refused in a Strict vault.</li>
+    <li>Old passwords stay with the file they belong to, so there is never a list to match up again.</li>
+  </ul>
+</Base>
