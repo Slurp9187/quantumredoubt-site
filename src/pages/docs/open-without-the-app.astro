@@ -21,10 +21,10 @@ import Base from "../../layouts/Base.astro";
     the file's actions. With it, the file opens in a standard tool:
   </p>
 
-  <h3>Stored as age (the default)</h3>
+  <h3>Stored as age with its scrypt recipient (the default)</h3>
   <p>
     A file in the default format is an ordinary <a href="https://age-encryption.org">age</a> file
-    sealed with a passphrase. Any current <code>age</code> opens it; paste the password when it
+    sealed to its scrypt recipient, age's passphrase type. Any current <code>age</code> opens it; paste the password when it
     asks.
   </p>
   <pre><code>age --decrypt --output report.pdf data.age</code></pre>

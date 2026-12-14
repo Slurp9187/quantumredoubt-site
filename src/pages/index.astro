@@ -29,7 +29,7 @@ import Base from "../layouts/Base.astro";
     <div class="card">
       <h3>No lock-in</h3>
       <p>
-        A stored file is an ordinary <code>age</code> or AES Crypt file. With its password, which
+        A stored file is an ordinary <code>age</code> file (its scrypt passphrase recipient) or AES Crypt file. With its password, which
         the app hands you on request, stock <code>age</code> or the AES Crypt tool opens it. A
         documented Python script opens a whole vault with no part of the app.
       </p>
@@ -71,8 +71,8 @@ import Base from "../layouts/Base.astro";
       breaking both halves.
     </li>
     <li>
-      <strong>Files at rest use symmetric encryption</strong> with a random key per file: age
-      (ChaCha20-Poly1305) by default, or AES-256 through AES Crypt. The best known quantum attack on
+      <strong>Files at rest use symmetric encryption</strong> with a random key per file: age with its
+      scrypt passphrase recipient (ChaCha20-Poly1305) by default, or AES-256 through AES Crypt. The best known quantum attack on
       symmetric ciphers only halves their effective key length, which leaves these keys out of
       practical reach.
     </li>
