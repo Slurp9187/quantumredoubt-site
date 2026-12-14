@@ -47,6 +47,20 @@ import Base from "../../layouts/Base.astro";
     </table>
   </div>
 
+  <h2>Three paths for each file</h2>
+  <ul>
+    <li>
+      <strong>Upgrade</strong> (the default): the file is stored under a fresh key in a current
+      vault format, age with its scrypt recipient unless you choose otherwise.
+    </li>
+    <li>
+      <strong>Keep native</strong>: the file stays a ZIP, 7z, MSO, ODF or OpenPGP file, re-sealed
+      under its own new 256-bit password (<code>QRD-1…</code>), so it still opens in its usual app
+      with that password.
+    </li>
+    <li><strong>Preserve</strong>: the original is kept byte for byte, as below.</li>
+  </ul>
+
   <h2>When you need the original untouched</h2>
   <p>
     Some files must stay byte for byte as they were, for example one other people also open.

@@ -26,7 +26,14 @@ import Base from "../layouts/Base.astro";
     Quantum Redoubt gathers them into one vault: type each old password once, and the app keeps it
     as that file's password history, then stores the file again under its own fresh 256-bit key
     in a current format. It becomes the password manager for your files, so you stop matching
-    passwords to files by hand. <a href="/docs/bring-old-files">How it brings old files in</a>.
+    passwords to files by hand.
+  </p>
+  <p>
+    Each old file takes one of three paths. <strong>Upgrade</strong> stores it under a fresh key in
+    a current vault format. <strong>Keep native</strong> leaves it a ZIP, 7z, MSO, ODF or
+    OpenPGP file, protected by its own new 256-bit password, so it still opens in its usual app.
+    <strong>Preserve</strong> keeps the original byte for byte, wrapped under a fresh key, with its
+    old password kept beside it. <a href="/docs/bring-old-files">How it brings old files in</a>.
   </p>
 
   <h2>What it is for</h2>
