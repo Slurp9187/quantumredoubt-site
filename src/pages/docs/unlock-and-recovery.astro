@@ -1,0 +1,107 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base title="Unlocking and recovery" description="How Quantum Redoubt's app password, ways in, recovery phrases, per-vault rules and locking work.">
+  <h1>Unlocking and recovery</h1>
+  <p class="lead">
+    One password opens everything, other ways in are yours to add, and recovery is offered but
+    never forced. Nobody but you holds a way in.
+  </p>
+
+  <h2>The app password and the key box</h2>
+  <ul>
+    <li>
+      Your app password goes through <strong>Argon2id</strong> and opens a <strong>key box</strong>:
+      an age file holding one random app key, which opens every vault. Opening the box is the
+      password check; there is no stored hash to compare against.
+    </li>
+    <li>
+      <strong>Tuned to your device.</strong> A new key box measures this device and sets the cost
+      so an unlock takes about one second, using up to 256 MiB. Settings offers Strong (RFC 9106's
+      first option, 2 GiB), Standard (the default), Minimum (OWASP's) and Custom, with Test and
+      Tune for this device.
+    </li>
+    <li>
+      <strong>Or a generated password</strong>: <code>QRD-MASTER-1…</code>, 256 random bits.
+      There is nothing to guess, so it skips Argon2id and unlocks at once.
+    </li>
+    <li>
+      <strong>Changing the password changes the keys.</strong> By default a new app key is made
+      and every vault is re-wrapped in one crash-safe step, so an old copy of the box with the
+      old password opens nothing made afterwards.
+    </li>
+    <li>
+      <strong>Wrong guesses are paced</strong>: each wrong password, phrase or key waits two
+      seconds and is written to the security log.
+    </li>
+    <li>
+      <strong>Copies repair the original.</strong> A copy of the key box sits beside every vault,
+      and the app uses them to restore a lost or damaged box, telling you when it does.
+    </li>
+  </ul>
+
+  <h2>Ways in</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Way in</th><th scope="col">Recovers a forgotten password?</th><th scope="col">Notes</th></tr></thead>
+      <tbody>
+        <tr><td>App password</td><td>n/a</td><td>Argon2id, then a post-quantum age identity</td></tr>
+        <tr><td>Recovery phrase (24 words)</td><td>Yes</td><td>Works on any install, through password changes</td></tr>
+        <tr><td>Spare key (<code>AGE-SECRET-KEY-PQ-1…</code>)</td><td>Yes</td><td>A recovery phrase kept as text, for example in a second password manager</td></tr>
+        <tr><td>Security key (FIDO2) <em>opt-in, Windows</em></td><td>Yes</td><td>Its PIN or fingerprint is checked every time</td></tr>
+        <tr><td>Windows Hello <em>opt-in</em></td><td>No</td><td>This PC only</td></tr>
+        <tr><td>Automatic unlock <em>opt-in, Windows</em></td><td>No</td><td>Opens at launch from this PC's Credential Manager; Strict vaults refuse it</td></tr>
+        <tr><td>Quick unlock <em>opt-in, Windows</em></td><td>No</td><td>Windows Hello reopens the app after a lock until it closes; nothing is written to disk</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <strong>Two factors</strong> (opt-in): the password can be paired with security keys, this
+    PC's TPM ("My password, only on this PC"), Windows Hello, or a key file the app generates.
+    The password alone then opens nothing. The TPM, Hello and key-file pairings need a way in that
+    recovers first, and are never recovery themselves.
+  </p>
+  <p>
+    <strong>Typing on a secure desktop</strong> (opt-in, Windows): the password can be typed into a
+    native box on a separate Windows desktop that ordinary keyboard hooks don't reach.
+  </p>
+
+  <h2>Keeping a recovery secret</h2>
+  <ul>
+    <li>Recovery is offered after setup and after each new vault. Declining is an explicit choice, recorded once, with one reminder you can dismiss.</li>
+    <li>Every new secret must be typed or pasted back before it counts, never confirmed with a checkbox.</li>
+    <li>Keep it by copying it, copying it numbered, printing it (with no QR code), or saving an encrypted age backup file. The app refuses to save that file in its own folders or next to what it unlocks.</li>
+    <li>Optional reminders every 3, 6 or 12 months ask you to test your phrase. A test writes nothing but the time it passed.</li>
+  </ul>
+
+  <h2>Per-vault rules</h2>
+  <ul>
+    <li><strong>Ask every time</strong>: a vault can ask for the app password each time it opens, or stay open until the app locks.</li>
+    <li>
+      <strong>A password of its own</strong>: a vault can have its own password and key box, which
+      nothing at app level opens, not the app password, phrase or spare keys. You can convert
+      either way.
+    </li>
+    <li><strong>Its own recovery</strong>: a vault can have its own 24-word phrase and up to two spare keys, which open only that vault.</li>
+    <li><strong>A security profile</strong>: Flexible, Balanced (the default) or Strict, each setting fine-tunable. Strict asks for the password every time and before any secret leaves, deletes working copies at lock, and refuses downgrades, Windows Hello and automatic unlock.</li>
+  </ul>
+
+  <h2>Locking</h2>
+  <ul>
+    <li>The app locks when you press Lock or Ctrl+Shift+L, when you close the window, on a crash, on a factory reset, and with auto-lock.</li>
+    <li><strong>Lock when away</strong> (opt-in) locks when you leave the app, or after 1 to 60 minutes away; a Windows lock or sleep then locks too.</li>
+    <li>
+      <strong>Lockdown</strong> is one switch: only the password opens the app, every vault asks
+      every time, every copy asks, the clipboard clears after 30 seconds and auto-lock is at most
+      a minute away. Turning it on is instant; turning it off takes the password.
+    </li>
+    <li><strong>Something leaked?</strong> A guide replaces or removes the leaked way in, makes a new app key, then rotates every vault's keys.</li>
+  </ul>
+
+  <h2>Without the app</h2>
+  <p>
+    The key box opens with standard tools (Argon2id, BLAKE3 and <code>age</code>), following a
+    published recipe with test vectors. See <a href="/docs/open-without-the-app">Open your files
+    without the app</a>.
+  </p>
+</Base>

@@ -11,16 +11,34 @@ import Base from "../layouts/Base.astro";
 
   <h2>What to expect</h2>
   <ul>
-    <li>The first builds are for Windows.</li>
     <li>
-      Installers are published on GitHub Releases, beside the source they were built from, not
-      hosted on this site.
+      <strong>Windows (x86-64)</strong>: an installer that installs for all users, so replacing the
+      program needs administrator rights. It uses Microsoft WebView2, which current Windows already
+      has.
     </li>
     <li>
-      Every update the app installs for itself carries two signatures, Ed25519 and SLH-DSA (a
-      hash-based post-quantum signature), and the app refuses an update unless both check out.
+      <strong>Linux and macOS</strong>: build from source. The Windows-only features (Windows Hello,
+      TPM pairing, the secure desktop and the process protections) are not there.
     </li>
-    <li>The source code and every format specification are published with the first release.</li>
+    <li>
+      Installers are published on GitHub Releases beside the source they were built from, not on
+      this site. The first installers may not carry a Windows code-signing certificate, so Windows
+      SmartScreen may warn the first time.
+    </li>
+    <li>
+      <strong>Updates you control.</strong> The app asks once whether to check daily or only when
+      you ask. A check goes to the project's GitHub release page and sends nothing else. An update
+      installs only after you click Install, only if it is newer, and only if two signatures check
+      out: Ed25519 and SLH-DSA, a hash-based post-quantum signature.
+    </li>
+    <li>
+      <strong>No telemetry.</strong> Apart from the update check you choose, the app makes no
+      network requests.
+    </li>
+    <li>
+      <strong>Recovery tools</strong>: a command-line tool and a stand-alone Python script that
+      open your files without the app, published with the source.
+    </li>
   </ul>
 
   <h2>Before you trust it with anything</h2>

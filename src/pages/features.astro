@@ -1,0 +1,91 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Features" description="Everything Quantum Redoubt does today: vaults, unlocking and recovery, formats, bringing old files in, sharing, backups and keeping control of your keys.">
+  <h1>Features</h1>
+  <p class="lead">
+    What Quantum Redoubt does today. Items marked <em>opt-in</em> are off until you turn them on;
+    items marked <em>Windows</em> exist only there. Each section links to a page with the detail.
+  </p>
+
+  <h2 id="everyday">Everyday use</h2>
+  <ul>
+    <li><strong>Vaults on your own disk.</strong> Each vault has its own keys and settings, and several can be open at once. Each has three places: the vault itself, Working copies, and a Recycle Bin.</li>
+    <li><strong>Add files</strong> with a button, Ctrl+O, or drag and drop. Files already in the vault are flagged before they are added again.</li>
+    <li><strong>Add as one archive</strong>: pack a folder or several files into one ZIP, tar or 7z, optionally compressed, then encrypt it as one item. Open it, unpack it, or add and remove members later.</li>
+    <li><strong>Find things</strong>: folders, tags and collections, search by name or regular expression across folders and inside archives, sort, group, and choose what each row shows.</li>
+    <li><strong>Move around by keyboard</strong>: a location bar (Ctrl+L), a Go to palette (Ctrl+K), Back and Forward, bookmarks, a printable list of every shortcut (? or F1), and F6 to move between regions.</li>
+    <li><strong>Edit in your usual apps.</strong> Open decrypts a working copy and opens it in its normal program; saving it back makes a new version.</li>
+    <li><strong>Versions</strong>: every save is kept with its own key. Decrypt, copy the password of, revert to, or purge any version.</li>
+    <li><strong>Working copies are tidied at lock</strong> as you choose per vault: leave them, delete them, or re-encrypt them. The app will not put a working folder inside a cloud-synced folder unless you allow it.</li>
+    <li><strong>Multiple windows</strong> (Ctrl+N), a desktop <strong>menu bar</strong> (F10), and a Windows jump list.</li>
+    <li><strong>Simple by default</strong>: Settings shows the everyday settings, and one switch shows the rest. Hiding a setting never switches off a protection, and recovery, warnings, exports and delete are never hidden.</li>
+    <li><strong>Health page</strong>: files whose contents don't match their names, what this PC keeps outside the vault (BitLocker, pagefile, search index, thumbnails), and a database rebuild from the vault's own files.</li>
+  </ul>
+
+  <h2 id="getting-in">Getting in, and getting back in</h2>
+  <ul>
+    <li><strong>One app password opens every vault.</strong> It goes through Argon2id, tuned on your device to take about one second, with presets from the OWASP minimum to RFC 9106's strongest.</li>
+    <li><strong>Or let the app generate one</strong>: a 256-bit <code>QRD-MASTER-1…</code> password.</li>
+    <li><strong>Recovery you hold</strong>: a 24-word recovery phrase and spare keys open the same key box if you forget the password. Offered, never forced.</li>
+    <li><strong>More ways in</strong> (opt-in, Windows): FIDO2 security keys (which also recover), Windows Hello, automatic unlock and quick unlock on this PC.</li>
+    <li><strong>Two factors</strong> (opt-in): pair the password with security keys, this PC's TPM, Windows Hello or a key file.</li>
+    <li><strong>Per-vault rules</strong>: a vault can ask for the password every time, or have a password of its own that nothing else opens, with its own recovery phrase.</li>
+    <li><strong>Locking</strong>: a Lock button or Ctrl+Shift+L, Lock when away (opt-in), and Lockdown, one switch that tightens everything at once.</li>
+  </ul>
+  <p><a href="/docs/unlock-and-recovery">Unlocking and recovery in detail</a></p>
+
+  <h2 id="formats">Open formats</h2>
+  <ul>
+    <li><strong>Stored as age by default</strong>, sealed to its scrypt recipient under the file's own 256-bit password (<code>QRD-1…</code>). AES Crypt v3 and post-quantum age are equal choices.</li>
+    <li><strong>Or kept in its own format</strong>: MSO, ODF, ZIP, 7z or OpenPGP, under its own new password, opening in its usual program.</li>
+    <li><strong>Every file has its own key</strong>; rotate it any time as a new version.</li>
+    <li><strong>Checked</strong>: every read checks the stored bytes against a recorded hash first, and every format a library rewrites is read back and compared before it is kept.</li>
+    <li><strong>No accidental downgrades</strong>: a weaker format takes your confirmation, is logged, and is refused in a Strict vault.</li>
+  </ul>
+  <p><a href="/docs/formats">Keys and formats in detail</a></p>
+
+  <h2 id="old-files">Bringing old encrypted files in</h2>
+  <ul>
+    <li><strong>Takes in</strong> AES Crypt v0–v3, encrypted ZIP and 7z, password-protected PDF, MSO (including Office 97–2003), ODF, OpenPGP, and age files of every kind.</li>
+    <li><strong>Upgrade, keep native, or preserve</strong> each file; files no format of the app can open can still be added as they are.</li>
+    <li><strong>Old passwords become history</strong>, kept with the file they belong to, copyable and forgettable.</li>
+    <li><strong>Batches</strong>: many old age files re-keyed with one key.</li>
+  </ul>
+  <p><a href="/docs/bring-old-files">Bringing old files in, in detail</a></p>
+
+  <h2 id="sharing">Sharing</h2>
+  <ul>
+    <li><strong>Send files as one age file</strong> that stock <code>age</code> and any unzip tool open, to a fresh password or to someone's post-quantum age key. Or as OpenPGP, AES Crypt, a password 7z, or one protected file each.</li>
+    <li><strong>A share carries no key, id or path</strong> of yours, and sending is never one click.</li>
+    <li><strong>Sign a share</strong> (opt-in) with a post-quantum OpenPGP signature.</li>
+    <li><strong>Key groups</strong> (opt-in): one post-quantum age identity opens every file in a group.</li>
+    <li><strong>Your own keys</strong>: make post-quantum OpenPGP keys; import and export OpenPGP and SSH keys.</li>
+  </ul>
+  <p><a href="/docs/sharing">Sharing in detail</a></p>
+
+  <h2 id="backups">Backups and sync</h2>
+  <ul>
+    <li><strong>Backup sets</strong> on another drive, a network share or a cloud folder, as plain encrypted copies, on a schedule.</li>
+    <li><strong>Keep keys apart</strong>: back up keys to a second place, and keep a vault's live keys on a separate drive.</li>
+    <li><strong>"1 year, thinned" retention</strong>, a brake against mass changes, pins, a daily check, and a monthly test restore.</li>
+    <li><strong>Restore</strong> a vault, a folder, a file or a deleted file, with a preview first; repair damaged files from the backup.</li>
+    <li><strong>Sync through your own service</strong>: conflict copies are resolved or listed, never lost.</li>
+  </ul>
+  <p><a href="/docs/backups-and-keys">Backups and keys in detail</a></p>
+
+  <h2 id="control">Your keys, under your control</h2>
+  <ul>
+    <li><strong>Every key is yours to see</strong>: a file's password in one click, raw database keys after the app password.</li>
+    <li><strong>Key policy and sudo mode</strong>: choose, per kind of secret, whether the app asks every time or within a short window after the password.</li>
+    <li><strong>Security profiles</strong> per vault: Flexible, Balanced or Strict.</li>
+    <li><strong>An encrypted security log</strong> per vault records failed unlocks, secrets that left, exports and weakened settings, and never holds a secret, path or file name.</li>
+    <li><strong>Export to your password manager</strong>: KeePass, Bitwarden or Proton Pass, always encrypted.</li>
+    <li><strong>Leave any time</strong>: a command-line tool and a stand-alone Python script open everything without the app.</li>
+  </ul>
+  <p>
+    <a href="/docs/password-manager-export">Password manager export</a> ·
+    <a href="/docs/open-without-the-app">Open your files without the app</a> ·
+    <a href="/docs/security">What it protects, and what it does not</a>
+  </p>
+</Base>

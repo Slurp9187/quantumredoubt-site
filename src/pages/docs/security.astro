@@ -28,7 +28,7 @@ import Base from "../../layouts/Base.astro";
         <tr>
           <td>Malware running as you</td>
           <td>On Windows, release builds lock down their process so other programs cannot read the app's memory. Copied secrets stay out of clipboard history and are cleared after a short time.</td>
-          <td>A keylogger sees the password as you type it. Anything reading the clipboard before it clears sees what you copied. Malware that can write your files can delete a vault.</td>
+          <td>A keylogger sees the password as you type it, unless you use the secure desktop. Anything reading the clipboard before it clears sees what you copied. Malware that can write your files can delete a vault.</td>
         </tr>
         <tr>
           <td>A future quantum computer</td>
@@ -39,29 +39,50 @@ import Base from "../../layouts/Base.astro";
     </table>
   </div>
 
+  <h2>How the app hardens itself</h2>
+  <ul>
+    <li>Keys held while the app is unlocked stay encrypted in memory between uses, and freed memory is wiped.</li>
+    <li>On Windows, release builds stop other programs running as you from reading the app's memory or taking over its threads (measured: memory reads denied, none of 43 threads opened).</li>
+    <li>The app's window has no file access of its own and runs under a strict content security policy; every file dialog comes from the native side.</li>
+    <li>WebView2 autofill, password saving and SmartScreen are off, and release builds ignore the environment variables that could open a debugging port.</li>
+    <li>Error text from inside a crafted file is shown as a quoted value, never as the app's own words.</li>
+  </ul>
+
   <h2>Honest limits</h2>
   <ul>
     <li>
       <strong>Working copies are plain files.</strong> A file you open from a vault is decrypted
       into a working folder so your other apps can read it, and so can anything else running as
-      you. You choose whether working copies are deleted, kept or re-encrypted when the vault
-      locks.
+      you. Windows may keep traces (search index, thumbnails, pagefile); the Health page shows which
+      this PC keeps. Delete removes working copies at lock but does not overwrite them.
     </li>
     <li>
       <strong>An unlocked vault cannot tell you apart from software acting as you.</strong> An AI
-      agent or any program that can drive your screen can do what you can do in the app. Lock it
-      before such a tool runs, or give the tool its own user account. Raw keys still need your
-      password, which a program driving the screen does not have.
+      agent or any program that can drive your screen can do what you can do in the app. With the
+      default settings it could copy every file password; each copy is logged and counted, not
+      stopped. Lock the app before such a tool runs, or give the tool its own user account. Raw keys
+      still need your password, which a program driving the screen does not have.
+    </li>
+    <li>
+      <strong>A vault that asks every time is a gate, not separate encryption</strong>, unless it
+      has a password of its own.
     </li>
     <li>
       <strong>Your password is the weak point.</strong> Argon2id makes each guess slow, tuned to
-      about one second on your device, but nothing saves a password that is easy to guess. The
-      app can generate one with 256 random bits.
+      about one second on your device, but a copy of the key box lets someone guess offline. The
+      app can generate a password with 256 random bits.
     </li>
+    <li><strong>A keylogger</strong> sees the password as you type it, unless the secure desktop is on, and a program written against this app can reach even that.</li>
+    <li><strong>An administrator</strong> on your PC can read process memory.</li>
     <li>
-      <strong>A rollback of the whole vault folder</strong> to an older copy can't be told apart
-      from that older vault.
+      <strong>Deletion and rollback.</strong> Anyone who can write your files can delete a vault or
+      its log, or put back an older copy of the whole folder, which can't be told apart from that
+      older vault.
     </li>
+    <li><strong>An old copy keeps its old reach.</strong> A copy of the key box taken before a password change still opens with the old password.</li>
+    <li><strong>What stays visible</strong>: how many files a vault holds, their sizes, dates and formats, and your library names. File names are not.</li>
+    <li><strong>No decoy or duress passwords</strong>, and no deniability.</li>
+    <li><strong>The protections listed above are Windows-only</strong>; Linux and macOS builds lack them.</li>
     <li>
       <strong>No paid audit.</strong> The app relies on open review: public source, written
       specifications, published test vectors and an independent decoder.

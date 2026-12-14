@@ -69,8 +69,35 @@ import Base from "../../layouts/Base.astro";
     <li>writes each file's newest version under its original name and folder.</li>
   </ol>
   <p>
+    The same script also reads backup sets, shares, shard packages, key groups, saved settings,
+    password-manager exports and security-log exports. It can open the post-quantum stanzas
+    itself, in Python, when no <code>age</code> is installed.
+  </p>
+  <p>
     The app's own tests run the script against vaults the app wrote, and compare its output with
     the app's own export byte for byte, so the recipe cannot quietly drift from the code.
+  </p>
+
+  <h2>The command-line tool</h2>
+  <p>
+    <code>qrd</code> is a small command-line program that reads vaults without the desktop app or
+    its databases. It:
+  </p>
+  <ul>
+    <li>reports which encryption format a file uses;</li>
+    <li>decrypts one stored file with the app password, a recovery phrase, a spare key, or a vault's own password, phrase or spare key;</li>
+    <li>exports a whole vault to plain files;</li>
+    <li>opens a shard package or a share, checking a share's signature;</li>
+    <li>prints the manual recipe without any keys;</li>
+    <li>checks backup sets without a key.</li>
+  </ul>
+  <p>It reads secrets from the terminal, never from command-line arguments, and never writes into a vault.</p>
+
+  <h2>One file at a time: shard packages</h2>
+  <p>
+    The app can export a single file as a shard package: a ZIP with its encrypted data, an
+    encrypted metadata file and a plain-text <code>RECOVERY.txt</code> that gives the stock-tool
+    command to open it. It carries no key; you bring the file's password.
   </p>
 
   <h2>What these tools cannot do</h2>

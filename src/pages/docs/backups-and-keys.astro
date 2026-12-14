@@ -19,7 +19,8 @@ import Base from "../../layouts/Base.astro";
   <ul>
     <li>
       <strong>The key store can live somewhere else.</strong> Move it to another folder or
-      another drive, such as a USB stick, from the vault's Health page. A laptop that is lost
+      another drive, such as a USB stick, from the vault's Health page. It is copied and checked
+      file by file before the vault switches over. A laptop that is lost
       or stolen then holds encrypted files without the keys that open them.
     </li>
     <li>
@@ -34,7 +35,8 @@ import Base from "../../layouts/Base.astro";
     <li>
       <strong>A moved store is checked, not trusted.</strong> The app finds it by a marker tied
       to the vault and proves it is the vault's own, whole and current before using it. Pointing
-      a vault at a store it found somewhere new takes your typed app password.
+      a vault at a store it found somewhere new takes your typed app password, and a store inside a
+      cloud-synced folder is refused.
     </li>
   </ul>
   <p>
@@ -44,61 +46,69 @@ import Base from "../../layouts/Base.astro";
 
   <h2>Backup sets</h2>
   <p>
-    A backup set is a plain folder on another drive, a network share or a synced folder. It
-    holds the vault's own encrypted files, copied byte for byte. It adds no new key and needs
-    none: whatever opens the vault (your password, recovery phrase or spare key) opens the backup.
+    Settings → Backup copies every vault, still encrypted, to a place you pick: another drive, a
+    removable drive, a network share or a cloud-synced folder. The app says what each place
+    exposes, for example "same drive as the vaults". A backup set holds the vault's own encrypted
+    files, copied byte for byte. It adds no new key: whatever opens the vault opens the backup.
   </p>
   <ul>
     <li>
-      <strong>Snapshots.</strong> Each run records a snapshot. The newest copies sit in
-      <code>latest/</code> and replaced ones move to <code>history/</code>, so a backup set is
-      easy to read with any file browser.
+      <strong>Keep keys apart</strong> (recommended): send each vault's key box and keys to a second
+      place, so no single lost drive or cloud account holds both your files and what opens them.
     </li>
     <li>
-      <strong>Keys apart, here too.</strong> A set can be split, with the data in one place and
-      the keys in another, sharing the same snapshots.
+      <strong>Snapshots.</strong> Each run copies only what changed and records a signed manifest.
+      The newest copies sit in <code>latest/</code> and replaced ones in <code>history/</code>, so a
+      set is readable with any file browser.
     </li>
+    <li><strong>Schedule</strong>: hourly, daily (the default), weekly or by hand. Backups run while the app is open and unlocked, and catch up a minute after you unlock if one is due.</li>
     <li>
-      <strong>Thinned retention.</strong> The default keeps every snapshot for 30 days, one a
-      week for three months, and one a month for a year. Snapshots you pin are always kept.
+      <strong>Retention</strong>: latest only, 7, 30 or 90 days, forever, or "1 year, thinned", the
+      default: every snapshot for 30 days, one a week for three months, and one a month for a year.
+      Changing a setting so that less is backed up takes the app password.
     </li>
+    <li><strong>Pins</strong>: keep any snapshot past retention, with a label. A snapshot is pinned automatically when a vault's keys are rotated.</li>
     <li>
-      <strong>Brakes.</strong> When a run sees an unusually large share of the vault rewritten at
-      once, or a clock that looks wrong, retention holds off and asks before pruning anything.
-      A mass change, such as ransomware encrypting your files, cannot push your good snapshots
-      out.
+      <strong>Brakes.</strong> Pruning pauses until you decide when a run replaced or deleted more
+      than half the files (at least 100), when the clock went backwards, or after a long gap. A
+      mass change, such as ransomware encrypting your files, cannot push your good snapshots out.
     </li>
-    <li>
-      <strong>Damage never spreads.</strong> A stored file that fails its own checksum never
-      replaces a good copy in the backup. The vault is flagged and the app offers to repair it
-      from the backup. The last snapshot that passed its check is never pruned.
-    </li>
+    <li><strong>Damage never spreads.</strong> A stored file that fails its own checksum never replaces a good copy in the backup; the vault is flagged instead.</li>
+    <li><strong>Leave things out</strong> of backups, or remove a file from existing backups.</li>
+    <li><strong>Small or failing drives</strong>: one snapshot can be split across several drives, and an emergency copy reads past unreadable files on a failing disk and names them.</li>
+    <li><strong>The install itself</strong>: each run also backs up the library's key box and settings, which can be restored onto a fresh install.</li>
+    <li><strong>A printable recovery card</strong> says where your backups are. It holds no secret.</li>
   </ul>
 
-  <h2>Checked every day</h2>
+  <h2>Checked, every day</h2>
   <p>
-    A backup you never test is a hope. Each day the app reads back a slice of each backup set
-    and checks it against its record, so the whole set is read about once a month without one
-    long, heavy check. You can also run a full check at any time.
+    A backup you never test is a hope. Each day the app hash-checks one thirtieth of each backup,
+    so every copy is read once a month without one long, heavy check. Check now reads it all, and
+    once a month a test restore decrypts five sample files in memory. Copies a cloud service keeps
+    online only are downloaded for checking only if you say yes.
   </p>
+  <p>The app reminds you once when a backup is overdue, and each vault shows its last backup, last check, last test, next run and size.</p>
 
   <h2>Restoring</h2>
   <ul>
-    <li>Restore a whole vault, a folder or a single file, from any kept snapshot.</li>
+    <li><strong>A whole vault</strong> from any kept snapshot. A vault you still have is set aside, not deleted, and restoring over it takes the app password.</li>
+    <li><strong>A folder</strong>, <strong>one file or one version</strong> (as the newest version or as a copy), or <strong>files you deleted</strong>.</li>
+    <li><strong>A preview first</strong>: before a vault or folder restore, the app shows how many files would be replaced, added, removed and left alone, and changes nothing until you confirm.</li>
+    <li><strong>Repair</strong> reads every stored file against its recorded hash and replaces only the damaged or missing ones from the backup.</li>
+    <li><strong>On a new computer</strong>, a fresh install can start from your existing backups.</li>
     <li>
-      Before anything changes, the app shows how many files would be replaced, added and
-      removed, and touches nothing until you confirm.
-    </li>
-    <li>
-      Without the app, the <a href="/docs/open-without-the-app">recovery recipe</a> works on a
-      backup set too: its documented layout says where each file's copy sits.
+      <strong>Without the app</strong>, the command-line tool checks a backup set and the
+      <a href="/docs/open-without-the-app">recovery recipe</a> opens files from it.
     </li>
   </ul>
 
   <h2>Syncing between devices</h2>
   <p>
-    If you keep a vault in a synced folder, two devices can change it at the same time. When a
-    sync service leaves a conflict copy, the app finds it, settles the cases that are safe by
-    rule and tells you once, and shows the rest as rows to resolve instead of losing one side.
+    The app does not sync anything itself. If you keep a library in a folder your own sync service
+    copies between devices, two devices can change it at the same time. When the service leaves a
+    conflict copy, the app settles the cases that are safe by rule and tells you once, and lists
+    the rest with Keep, Use the other copy or Keep both. Folder changes made on two devices are
+    merged, and a key change made on another device can be merged into the key in use. The app
+    also warns how many items a library adds to a sync service's limits.
   </p>
 </Base>

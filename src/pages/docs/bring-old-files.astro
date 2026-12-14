@@ -37,12 +37,17 @@ import Base from "../../layouts/Base.astro";
         <tr><th scope="col">Old file</th><th scope="col">What happens</th></tr>
       </thead>
       <tbody>
-        <tr><td>AES Crypt, versions 0 to 3</td><td>Opened with its password; versions 0 to 2 come in as version 3 or your chosen format</td></tr>
-        <tr><td>age: passphrase, X25519, SSH (Ed25519) or post-quantum keys</td><td>Opened with its passphrase or key and re-keyed under a fresh key. Files sent to classic X25519 or SSH keys, which a future quantum computer could open, always leave that form behind. Many old age files can be re-encrypted in one batch</td></tr>
-        <tr><td>Password-protected ZIP and 7z</td><td>Opened with the password and stored under a fresh key, or kept as they are</td></tr>
-        <tr><td>Password-protected Microsoft Office (MSO) and OpenDocument (ODF) files, including Office 97–2003</td><td>Re-sealed in current MSO or ODF encryption, stored under a fresh key, or kept exactly as they were</td></tr>
-        <tr><td>OpenPGP (PGP or GnuPG) files, sealed to a password or to one of your OpenPGP keys</td><td>Opened and stored under a fresh key, or kept as they are</td></tr>
-        <tr><td>Password-protected PDF</td><td>Its password removed and the PDF stored under a fresh key, or kept as it is</td></tr>
+        <tr><td>AES Crypt, versions 0 to 3</td><td>Opened with its password, checked whole and re-keyed; versions 0 to 2 come in as version 3 or your chosen format</td></tr>
+        <tr><td>age with a passphrase, X25519 or post-quantum keys</td><td>Opened with its passphrase or key and re-keyed under a fresh key. Many old age files can be re-keyed in one batch with one key</td></tr>
+        <tr><td>age sent to an SSH key</td><td>Opened with your OpenSSH Ed25519 private key and always re-keyed; nothing of the SSH key is kept. <code>ssh-rsa</code> files are refused</td></tr>
+        <tr><td>Password-protected ZIP (AES or ZipCrypto) and 7z</td><td>Upgrade native (ZIP becomes AES-256), Preserve, or Strip</td></tr>
+        <tr><td>Microsoft Office (MSO), 2007 and later</td><td>Upgrade native, Preserve or Strip. 2007-style encryption upgrades to the current agile kind</td></tr>
+        <tr><td>Office 97–2003</td><td>Preserve (the default) or Strip; the app never writes these old ciphers</td></tr>
+        <tr><td>OpenDocument (ODF), including older LibreOffice profiles</td><td>Upgrade native to the current profile (opens in LibreOffice 24.8 or later), Preserve, or Strip</td></tr>
+        <tr><td>Password-protected PDF</td><td>Preserve, or Strip (the app asks first if the PDF is signed, because stripping breaks a signature)</td></tr>
+        <tr><td>OpenPGP with a password, or sent to one of your OpenPGP keys</td><td>Upgrade native, Preserve, or Strip</td></tr>
+        <tr><td>An encryption the app can't open, such as rights-managed Office</td><td>Added as it is, locked; a password can be added later from a re-saved copy</td></tr>
+        <tr><td>Plain files</td><td>Encrypted in the vault format you pick</td></tr>
       </tbody>
     </table>
   </div>
@@ -59,7 +64,15 @@ import Base from "../../layouts/Base.astro";
       with that password.
     </li>
     <li><strong>Preserve</strong>: the original is kept byte for byte, as below.</li>
+    <li><strong>Strip</strong>: the old password is removed and the plain document is stored in a vault format.</li>
   </ul>
+
+  <h2>Sent to several people? Keep it for the team</h2>
+  <p>
+    An age or AES Crypt file that other people also open can be kept exactly as it is, so they
+    still can (opt-in, never pre-selected). Its key is then your own identity or password, and the
+    app warns you of that first.
+  </p>
 
   <h2>When you need the original untouched</h2>
   <p>
@@ -68,10 +81,18 @@ import Base from "../../layouts/Base.astro";
     own fresh key, with its old password kept beside it so you can still hand the original out.
   </p>
 
+  <h2>Keeping a preserved file current</h2>
+  <p>
+    When someone hands you a re-saved copy of a preserved file, the app checks the copy's password
+    and adds it as the file's next version: preserved again, stripped, or re-sealed in its own
+    format.
+  </p>
+
   <h2>Nothing is lost on the way</h2>
   <ul>
     <li>Every format change that rewrites a document is read back and compared before it is kept.</li>
     <li>A move to a weaker format needs your confirmation, is logged, and is refused in a Strict vault.</li>
-    <li>Old passwords stay with the file they belong to, so there is never a list to match up again.</li>
+    <li>Old passwords stay with the file they belong to, so there is never a list to match up again. You can forget one once nothing needs it; that takes the app password.</li>
+    <li>Some old formats prove a password only weakly (Excel's 16-bit XOR check, a 7z's CRC), and the app labels those as weak proofs.</li>
   </ul>
 </Base>

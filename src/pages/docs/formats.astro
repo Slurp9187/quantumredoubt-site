@@ -92,6 +92,7 @@ recovery phrase · spare key · security key · Windows Hello ──────
       <tbody>
         <tr><td>Stored files, default</td><td>age, scrypt recipient (the passphrase is the file's own password)</td><td>Symmetric; opens with stock <code>age -d</code></td></tr>
         <tr><td>Stored files, other choices</td><td>AES Crypt v3, or age post-quantum</td><td>Same strength tier. AES Crypt is AES-256 end to end; post-quantum age is for key groups</td></tr>
+        <tr><td>Stored files kept in their own format</td><td>MSO (agile), ODF, AES-256 ZIP, 7z or OpenPGP, under the file's own <code>QRD-1…</code> password</td><td>Opens in its usual program; a library rewrite is read back and compared before it is kept</td></tr>
         <tr><td>Key box</td><td>age post-quantum, one stanza per way in</td><td>Must seal to a new way in without its secret</td></tr>
         <tr><td>Vault recovery key</td><td>age post-quantum</td><td>Sealed to the recovery phrase's public half</td></tr>
         <tr><td>Security log, for a vault that is not open</td><td>age post-quantum</td><td>Written while the vault is locked, so only its public half is at hand</td></tr>
@@ -105,6 +106,11 @@ recovery phrase · spare key · security key · Windows Hello ──────
   <p>
     <strong>No accidental downgrades.</strong> Every format has a strength tier. Moving a file to
     a weaker one takes an explicit confirmation, is logged, and is refused in a Strict vault.
+  </p>
+  <p>
+    <strong>Checked on every read.</strong> Before the app decrypts a stored file, it checks the
+    file's bytes against a hash recorded when it was written, so a changed file is caught even in
+    formats that have no whole-file check of their own.
   </p>
   <p>
     <strong>A note on age's file key.</strong> Every age file, whatever wraps it, encrypts its

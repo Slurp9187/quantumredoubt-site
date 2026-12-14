@@ -1,0 +1,84 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base title="Sharing" description="How Quantum Redoubt sends files to other people in formats they can open with standard tools.">
+  <h1>Sharing</h1>
+  <p class="lead">
+    A share is how files leave a vault for someone else. The person receiving it needs no
+    Quantum Redoubt: standard tools open every share.
+  </p>
+
+  <h2>What a share is</h2>
+  <p>
+    By default, one age file holding a ZIP of the files (or a tar or 7z) and a small manifest.
+    Stock <code>age</code> 1.3.0 or later and any unzip tool open it. The app claims one file
+    type, <code>.qrd</code>, for shares, so a received share opens straight into the app too.
+  </p>
+
+  <h2>Who can open it</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Sent with</th><th scope="col">Format</th></tr></thead>
+      <tbody>
+        <tr><td>A password</td><td>age with its scrypt recipient, under a fresh 260-bit password that is never stored, shown as text or a QR code</td></tr>
+        <tr><td>Someone's age key</td><td>age post-quantum (<code>age1pq1…</code>); one file every listed key opens</td></tr>
+        <tr><td>Someone's OpenPGP key</td><td>OpenPGP, to post-quantum keys only (ML-KEM-768 + X25519, RFC 9980)</td></tr>
+        <tr><td>Other choices</td><td>ASCII-armored age, OpenPGP with a password, AES Crypt v3, or a password-protected 7z with its file names hidden</td></tr>
+        <tr><td>One file each</td><td>Each file as a password-protected PDF, MSO, ODF or AES Crypt file under one share password, for people who only have the usual apps</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Classic X25519 age keys, SSH keys and classic OpenPGP keys are no longer accepted for new
+    shares, because a message recorded today could be opened by a future quantum computer. Old
+    shares still open.
+  </p>
+
+  <h2>What a share never carries</h2>
+  <p>
+    No stored file's key, no file or vault id and no path on your disk. Names are cleaned, and
+    random padding hides the exact size.
+  </p>
+
+  <h2>Friction, on purpose</h2>
+  <ul>
+    <li>Sending is never one click: it follows your key policy, by default within a short window after the app password.</li>
+    <li>Sending to a key you haven't checked takes the app password on that send.</li>
+    <li>Fingerprints are SHA-256, so you can compare them with tools your system already has.</li>
+  </ul>
+
+  <h2>Signatures</h2>
+  <p>
+    A share can be signed (opt-in, off by default) with a post-quantum OpenPGP signature
+    (ML-DSA-65 + Ed25519), a classic Ed25519 one, or both. The signature is bound to who the
+    share was sealed to.
+  </p>
+
+  <h2>Receiving</h2>
+  <p>
+    Each vault has a post-quantum share address that others seal to. A share you receive opens
+    into the vault. OpenPGP files sent to one of your own OpenPGP keys are recognized and opened
+    with it.
+  </p>
+
+  <h2>Key groups</h2>
+  <p>
+    A key group (opt-in) gives one post-quantum age identity that opens every file in the group
+    with stock <code>age -d -i</code>, while each file keeps its own key too. A group's identity
+    can be rotated. After a file leaves a group, its older versions still open with the group's
+    key until you delete them, and the app says so.
+  </p>
+
+  <h2>Your own keys</h2>
+  <ul>
+    <li>Make a post-quantum OpenPGP key (v6, ML-DSA-65 + Ed25519 with an ML-KEM-768 + X25519 subkey), or import one; change its expiry, revoke it, and export the public key, a revocation certificate or, with the app password every time, the secret key.</li>
+    <li>Import and export SSH Ed25519 keys. The app no longer generates SSH keys.</li>
+    <li>Export saved public keys as a text file that age, OpenPGP and OpenSSH tools read.</li>
+  </ul>
+
+  <h2>Between your own vaults</h2>
+  <p>
+    Copy or move files to another vault: each gets a fresh key and id in the target vault's
+    format, with no plaintext written to disk on the way.
+  </p>
+</Base>
