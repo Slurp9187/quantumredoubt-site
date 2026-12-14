@@ -76,8 +76,10 @@ import Base from "../../layouts/Base.astro";
   <h2>What these tools cannot do</h2>
   <ul>
     <li>
-      An <code>age</code> older than 1.3.0 (December 2025, the release that added post-quantum keys) cannot open post-quantum files, including the key box.
-      Use a current release.
+      <code>age</code> 1.3.0 and later open post-quantum files, including the key box, on their
+      own. An older <code>age</code> opens them with the official <code>age-plugin-pq</code>
+      plugin installed (<code>go install filippo.io/age/extra/age-plugin-pq@latest</code>), after
+      converting the identity with <code>age-plugin-pq -identity</code>.
     </li>
     <li>
       If you paired the app password with this PC, Windows Hello, a security key or a key file,
