@@ -1,0 +1,104 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base title="Backups, and where your keys live" description="Quantum Redoubt's backup sets, retention and checks, and its key store that can live on a separate drive.">
+  <h1>Backups, and where your keys live</h1>
+  <p class="lead">
+    Encryption only helps if you never lose the data it protects. Quantum Redoubt treats backups
+    as part of the vault, not an afterthought, and lets you keep your keys somewhere other than
+    your files.
+  </p>
+
+  <h2>Where your keys live</h2>
+  <p>
+    A vault keeps its files and their keys in two separate trees. The <strong>data tree</strong>
+    holds each stored file. The <strong>key tree</strong> holds each file's key in a small sealed
+    file of its own, with a database that indexes them. Both trees spread their files across
+    short two-character folders, so no single folder grows huge.
+  </p>
+  <ul>
+    <li>
+      <strong>The key store can live somewhere else.</strong> Move it to another folder or
+      another drive, such as a USB stick, from the vault's Health page. A laptop that is lost
+      or stolen then holds encrypted files without the keys that open them.
+    </li>
+    <li>
+      <strong>The data store can move too</strong>, for example to a larger drive, while the
+      keys stay where you want them.
+    </li>
+    <li>
+      <strong>Nothing opens without it.</strong> If the key store's drive is not plugged in,
+      the vault does not open, and the app never makes an empty store in its place. The lock
+      screen names the drive to plug in.
+    </li>
+    <li>
+      <strong>A moved store is checked, not trusted.</strong> The app finds it by a marker tied
+      to the vault and proves it is the vault's own, whole and current before using it. Pointing
+      a vault at a store it found somewhere new takes your typed app password.
+    </li>
+  </ul>
+  <p>
+    Each file's key in the key tree is itself sealed, so the separate store is an extra layer,
+    not the only one.
+  </p>
+
+  <h2>Backup sets</h2>
+  <p>
+    A backup set is a plain folder on another drive, a network share or a synced folder. It
+    holds the vault's own encrypted files, copied byte for byte. It adds no new key and needs
+    none: whatever opens the vault (your password, recovery phrase or spare key) opens the backup.
+  </p>
+  <ul>
+    <li>
+      <strong>Snapshots.</strong> Each run records a snapshot. The newest copies sit in
+      <code>latest/</code> and replaced ones move to <code>history/</code>, so a backup set is
+      easy to read with any file browser.
+    </li>
+    <li>
+      <strong>Keys apart, here too.</strong> A set can be split, with the data in one place and
+      the keys in another, sharing the same snapshots.
+    </li>
+    <li>
+      <strong>Thinned retention.</strong> The default keeps every snapshot for 30 days, one a
+      week for three months, and one a month for a year. Snapshots you pin are always kept.
+    </li>
+    <li>
+      <strong>Brakes.</strong> When a run sees an unusually large share of the vault rewritten at
+      once, or a clock that looks wrong, retention holds off and asks before pruning anything.
+      A mass change, such as ransomware encrypting your files, cannot push your good snapshots
+      out.
+    </li>
+    <li>
+      <strong>Damage never spreads.</strong> A stored file that fails its own checksum never
+      replaces a good copy in the backup. The vault is flagged and the app offers to repair it
+      from the backup. The last snapshot that passed its check is never pruned.
+    </li>
+  </ul>
+
+  <h2>Checked every day</h2>
+  <p>
+    A backup you never test is a hope. Each day the app reads back a slice of each backup set
+    and checks it against its record, so the whole set is read about once a month without one
+    long, heavy check. You can also run a full check at any time.
+  </p>
+
+  <h2>Restoring</h2>
+  <ul>
+    <li>Restore a whole vault, a folder or a single file, from any kept snapshot.</li>
+    <li>
+      Before anything changes, the app shows how many files would be replaced, added and
+      removed, and touches nothing until you confirm.
+    </li>
+    <li>
+      Without the app, the <a href="/docs/open-without-the-app">recovery recipe</a> works on a
+      backup set too: its documented layout says where each file's copy sits.
+    </li>
+  </ul>
+
+  <h2>Syncing between devices</h2>
+  <p>
+    If you keep a vault in a synced folder, two devices can change it at the same time. When a
+    sync service leaves a conflict copy, the app finds it, settles the cases that are safe by
+    rule and tells you once, and shows the rest as rows to resolve instead of losing one side.
+  </p>
+</Base>
