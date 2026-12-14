@@ -93,8 +93,7 @@ code but switched off until the first release. **(PLANNED)** not built.
 ## Key exchange
 
 - [ ] **Standard**: ML-KEM-768 + X25519 (age's `mlkem768x25519`) for the key box, recovery files and log seals. — `keys-and-formats.md`
-- [ ] **High** (opt-in): ML-KEM-1024 + X448 for those three; shares and key groups stay Standard. — `key-box.md`
-- [ ] **ML-KEM-1024 + P-384** option. (PLANNED) — `docs/plans/mlkem1024p384-opt-in.md`
+- [ ] **High** (opt-in): ML-KEM-1024 + X448 for those three (shipped in #1936, plan `docs/plans/mlkem1024x448.md`); shares and key groups stay Standard. — `key-box.md`
 
 ## Stored formats
 
@@ -229,5 +228,5 @@ Ideas (`docs/ideas/`): scoped agent access, archive folders, Cobblestone-256, co
 device link, empty vault, whole-vault duplicate finder, organizer agent, photo metadata
 removal, remote storage, SSH interconnect, Syncthing, zstd, multi-user/server.
 Plans: Reader app, find vaults on device, typed notes, mounted filesystem, accessibility
-settings, ML-KEM-1024 + P-384, security keys on other OSes, mobile windows, dark theme,
+settings, security keys on other OSes, mobile windows, dark theme,
 phone-density restyle.
