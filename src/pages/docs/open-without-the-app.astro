@@ -1,0 +1,92 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base title="Open your files without the app" description="How to open a Quantum Redoubt file or vault with stock age, AES Crypt or the recovery script.">
+  <h1>Open your files without the app</h1>
+  <p class="lead">
+    Build as if the app might be abandoned tomorrow: your vault must still open in ten years.
+    Here is how, using tools that have nothing to do with Quantum Redoubt.
+  </p>
+
+  <div class="note">
+    <p>
+      The app is not released yet, so the commands below show the shape of each recipe. The exact
+      file names and the recovery script's options are fixed at the first release.
+    </p>
+  </div>
+
+  <h2>One file, with its password</h2>
+  <p>
+    Every stored file has its own random password. The app copies it for you in one click from
+    the file's actions. With it, the file opens in a standard tool:
+  </p>
+
+  <h3>Stored as age (the default)</h3>
+  <p>
+    A file in the default format is an ordinary <a href="https://age-encryption.org">age</a> file
+    sealed with a passphrase. Any current <code>age</code> opens it; paste the password when it
+    asks.
+  </p>
+  <pre><code>age --decrypt --output report.pdf data.age</code></pre>
+  <p>
+    For many files, or with no terminal, the <code>batchpass</code> plugin that ships with
+    <code>age</code> 1.3 and later reads the passphrase from the environment:
+  </p>
+  <pre><code>AGE_PASSPHRASE="$(cat password.txt)" age --decrypt -j batchpass --output report.pdf data.age</code></pre>
+
+  <h3>Stored as AES Crypt</h3>
+  <p>
+    A file stored as AES Crypt version 3 opens with the official
+    <a href="https://www.aescrypt.com">AES Crypt</a> program, desktop or command line, with the
+    same password.
+  </p>
+
+  <h3>Kept in its own format</h3>
+  <p>
+    You can keep a document as a password-protected Office, OpenDocument, PDF, ZIP or 7z file
+    instead. It is then that format and nothing else: it opens in Word, LibreOffice, a PDF
+    reader or 7-Zip with the file's password.
+  </p>
+
+  <h3>Sealed to a post-quantum key</h3>
+  <p>
+    A file sealed to an age post-quantum key (for example, one in a key group) opens with
+    <code>age</code> 1.3.2 or later and that key as an identity file:
+  </p>
+  <pre><code>age --decrypt --identity group-key.txt --output report.pdf data.age</code></pre>
+
+  <h2>A whole vault, with your app password or recovery phrase</h2>
+  <p>
+    When you no longer have the app at all, the recovery script rebuilds a vault from its folder.
+    It is a single Python 3 file that imports no code from the app, only the standard
+    <code>cryptography</code>, <code>blake3</code> and <code>argon2-cffi</code> libraries. Given
+    the app password or the 24-word recovery phrase, it:
+  </p>
+  <ol>
+    <li>turns the password or phrase into the key box's identity, with the same Argon2id settings the app recorded;</li>
+    <li>opens the key box, an age file, with that identity;</li>
+    <li>opens each vault's key file and derives every file's password from it;</li>
+    <li>writes each file's newest version under its original name and folder.</li>
+  </ol>
+  <p>
+    The app's own tests run the script against vaults the app wrote, and compare its output with
+    the app's own export byte for byte, so the recipe cannot quietly drift from the code.
+  </p>
+
+  <h2>What these tools cannot do</h2>
+  <ul>
+    <li>
+      An <code>age</code> older than 1.3.2 cannot open post-quantum files, including the key box.
+      Use a current release.
+    </li>
+    <li>
+      If you paired the app password with this PC, Windows Hello, a security key or a key file,
+      the password alone does not open the key box. Your recovery phrase still does.
+    </li>
+    <li>
+      If you chose the stronger ML-KEM-1024 + X448 key exchange for the app's own keys, stock
+      <code>age</code> needs the <code>age-plugin-mlkem1024x448</code> plugin from the age-hybrids project for the
+      key box, or the recovery script opens it on its own.
+    </li>
+  </ul>
+</Base>

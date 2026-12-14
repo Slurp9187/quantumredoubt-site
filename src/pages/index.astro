@@ -1,0 +1,97 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base>
+  <section class="hero" aria-labelledby="hero-title">
+    <img src="/logo.svg" alt="" width="128" height="128" />
+    <div>
+      <p class="status">In development · not yet released</p>
+      <h1 id="hero-title">Quantum Redoubt</h1>
+      <p class="lead">
+        An encrypted file vault for your own computer, built to outlast its app. Your files are
+        kept in open, documented formats that standard tools open without it.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="/download">Download</a>
+        <a class="button" href="/docs/open-without-the-app">Open your files without the app</a>
+      </div>
+    </div>
+  </section>
+
+  <h2>What it is for</h2>
+  <p>
+    Quantum Redoubt keeps your files encrypted on your own disk, so that a thief with the drive,
+    a cloud or backup service holding a copy, or anyone else who is not you sees only ciphertext.
+    It runs on your computer. There is no account, no server and no telemetry.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>No lock-in</h3>
+      <p>
+        A stored file is an ordinary <code>age</code> or AES Crypt file. With its password, which
+        the app hands you on request, stock <code>age</code> or the AES Crypt tool opens it. A
+        documented Python script opens a whole vault with no part of the app.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Post-quantum where it matters</h3>
+      <p>
+        Wherever something is sealed to a public key, it uses ML-KEM key exchange paired with a
+        classical curve. Everything the app seals for itself uses random symmetric keys, which no
+        known quantum attack can reach.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Recovery you hold</h3>
+      <p>
+        A 24-word recovery phrase, spare keys or a security key can open your vaults if you lose
+        the password. Recovery is offered, never forced, and nobody else holds a way in.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Every byte documented</h3>
+      <p>
+        Key files, sidecars and databases have written specifications and test vectors, so you,
+        or anyone reviewing the app, can check what it stores on your behalf.
+      </p>
+    </div>
+  </div>
+
+  <h2>What "quantum" means here</h2>
+  <p>
+    The name is about one specific thing. A large quantum computer would break the public-key
+    algorithms most software uses today (RSA and elliptic curves), and data recorded now could be
+    opened later. Quantum Redoubt answers that in two ways:
+  </p>
+  <ul>
+    <li>
+      <strong>Key exchange uses ML-KEM</strong> (the NIST standard, FIPS 203) combined with X25519.
+      For the app's own keys you can choose ML-KEM-1024 with X448 instead. Breaking either means
+      breaking both halves.
+    </li>
+    <li>
+      <strong>Files at rest use symmetric encryption</strong> with a random key per file: age
+      (ChaCha20-Poly1305) by default, or AES-256 through AES Crypt. The best known quantum attack on
+      symmetric ciphers only halves their effective key length, which leaves these keys out of
+      practical reach.
+    </li>
+  </ul>
+  <p>
+    It does not mean the app is unbreakable, and it makes no claim about anything outside its
+    files. The <a href="/docs/security">security page</a> lists what it does not protect against.
+  </p>
+
+  <h2>An honest status</h2>
+  <div class="note">
+    <p>
+      Quantum Redoubt is not released and is not ready for data you cannot afford to lose. Its
+      formats may still change before the first release.
+    </p>
+    <p>
+      It has had no paid security audit, and none is planned. It relies on open review instead:
+      public source, written specifications, published test vectors, and an independent decoder
+      that reads every format without the app's code.
+    </p>
+  </div>
+</Base>

@@ -1,0 +1,78 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base title="What it protects, and what it does not" description="Who Quantum Redoubt defends your files against, and its honest limits.">
+  <h1>What it protects, and what it does not</h1>
+  <p class="lead">
+    The encryption protects your data from other people: thieves, malware, cloud and backup
+    providers. It never protects your data from you. You are the owner, not the adversary.
+  </p>
+
+  <h2>Who it defends against</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Who</th><th scope="col">What the app does</th><th scope="col">What stays open</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>A thief with the disk</td>
+          <td>Everything the app stores is encrypted: the key box behind Argon2id, databases under SQLCipher, sidecars and files under their own keys.</td>
+          <td>A weak app password can be guessed offline, one Argon2id run per try. File counts, sizes, dates and formats are visible; file names are not.</td>
+        </tr>
+        <tr>
+          <td>A cloud sync or backup service</td>
+          <td>It only ever holds ciphertext. The app refuses to put decrypted working copies in a synced folder unless you allow it.</td>
+          <td>What a service already uploaded stays in its own history until you remove it there.</td>
+        </tr>
+        <tr>
+          <td>Malware running as you</td>
+          <td>On Windows, release builds lock down their process so other programs cannot read the app's memory. Copied secrets stay out of clipboard history and are cleared after a short time.</td>
+          <td>A keylogger sees the password as you type it. Anything reading the clipboard before it clears sees what you copied. Malware that can write your files can delete a vault.</td>
+        </tr>
+        <tr>
+          <td>A future quantum computer</td>
+          <td>Public-key seals use ML-KEM paired with a classical curve; everything else is symmetric.</td>
+          <td>Windows Hello on its own rests on RSA-2048 in the TPM, which Windows offers no post-quantum replacement for. Pair Hello with your password instead of using it alone.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Honest limits</h2>
+  <ul>
+    <li>
+      <strong>Working copies are plain files.</strong> A file you open from a vault is decrypted
+      into a working folder so your other apps can read it, and so can anything else running as
+      you. You choose whether working copies are deleted, kept or re-encrypted when the vault
+      locks.
+    </li>
+    <li>
+      <strong>An unlocked vault cannot tell you apart from software acting as you.</strong> An AI
+      agent or any program that can drive your screen can do what you can do in the app. Lock it
+      before such a tool runs, or give the tool its own user account. Raw keys still need your
+      password, which a program driving the screen does not have.
+    </li>
+    <li>
+      <strong>Your password is the weak point.</strong> Argon2id makes each guess slow, tuned to
+      about one second on your device, but nothing saves a password that is easy to guess. The
+      app can generate one with 256 random bits.
+    </li>
+    <li>
+      <strong>A rollback of the whole vault folder</strong> to an older copy can't be told apart
+      from that older vault.
+    </li>
+    <li>
+      <strong>No paid audit.</strong> The app relies on open review: public source, written
+      specifications, published test vectors and an independent decoder.
+    </li>
+  </ul>
+
+  <h2>Keys are yours</h2>
+  <p>
+    Every key the app holds can be shown to you: a file's password in one click, and raw keys
+    from a folded Advanced section once you type the app password. Sensitive actions ask for the
+    password, and each one is written to the vault's encrypted security log, so you can see what
+    left and when.
+  </p>
+</Base>

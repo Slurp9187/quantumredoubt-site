@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Download" description="Download Quantum Redoubt. The first release is not out yet.">
+  <h1>Download</h1>
+  <p class="status">Not released yet</p>
+  <p class="lead">
+    There is no build to download yet. When the first release is out, its installer will be
+    listed here and on the project's GitHub Releases page.
+  </p>
+
+  <h2>What to expect</h2>
+  <ul>
+    <li>The first builds are for Windows.</li>
+    <li>
+      Installers are published on GitHub Releases, beside the source they were built from, not
+      hosted on this site.
+    </li>
+    <li>
+      Every update the app installs for itself carries two signatures, Ed25519 and SLH-DSA (a
+      hash-based post-quantum signature), and the app refuses an update unless both check out.
+    </li>
+    <li>The source code and every format specification are published with the first release.</li>
+  </ul>
+
+  <h2>Before you trust it with anything</h2>
+  <p>
+    Read <a href="/docs/open-without-the-app">how to open your files without the app</a> first,
+    and try it on a test file. Being able to leave is part of the design, and the best time to
+    check it is before you need it.
+  </p>
+</Base>

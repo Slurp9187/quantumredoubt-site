@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+const pages = [
+  { href: "/docs/open-without-the-app", title: "Open your files without the app", body: "One file with stock age or AES Crypt, or a whole vault with the recovery script." },
+  { href: "/docs/formats", title: "Keys and formats", body: "Which key and which format is used where, and why." },
+  { href: "/docs/security", title: "What it protects, and what it does not", body: "Who the app defends your files against, and the honest limits." },
+];
+---
+<Base title="Docs" description="Quantum Redoubt documentation: formats, recovery without the app, and security limits.">
+  <h1>Docs</h1>
+  <p class="lead">
+    Short guides drawn from the app's own specifications. Where a guide and a specification
+    disagree, the specification wins. The full specifications are published with the source at
+    the first release.
+  </p>
+  <div class="cards">
+    {pages.map((p) => (
+      <a class="card" href={p.href}>
+        <h3>{p.title}</h3>
+        <p>{p.body}</p>
+      </a>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,130 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base title="Keys and formats" description="Which key and which format Quantum Redoubt uses where, and why.">
+  <h1>Keys and formats</h1>
+  <p class="lead">
+    A one-page map of which key and which format the app uses where. It is a summary for a reader
+    who wants the shape, not the bytes.
+  </p>
+
+  <h2>The one rule</h2>
+  <div class="note">
+    <p>
+      <strong>If the app holds the key, it seals symmetrically. If it seals to someone's public
+      key, it uses age's post-quantum key exchange.</strong>
+    </p>
+  </div>
+  <ul>
+    <li>
+      <strong>Symmetric</strong> (ChaCha20-Poly1305, age with a passphrase, AES Crypt v3,
+      SQLCipher): the code that seals already holds the key that opens. A random key of this size
+      gives a quantum computer nothing practical to work with.
+    </li>
+    <li>
+      <strong>Post-quantum key exchange</strong> (<code>mlkem768x25519</code>: ML-KEM-768 plus
+      X25519, the type age itself ships): used only where the sealer must not need the secret, so
+      it seals to a public half. Breaking it means breaking both ML-KEM-768 and X25519.
+    </li>
+    <li>
+      <strong>High</strong> (opt-in): <code>mlkem1024x448</code>, ML-KEM-1024 plus X448, for the
+      app's own keys only (the key box, each vault's recovery key and the security log's seal).
+      It follows the IETF composite-KEM draft's combiner and is checked against the draft's
+      published test vector. Shares and key groups always use the standard type, so stock
+      <code>age</code> opens them.
+    </li>
+  </ul>
+
+  <h2>The key chain</h2>
+  <pre><code>app password ──Argon2id (tuned to about 1 s on your device)──► age post-quantum identity
+                                                                      │ opens
+recovery phrase · spare key · security key · Windows Hello ───────────┤ (one stanza each)
+                                                                      ▼
+                                       key box  (an age file, one recipient per way in)
+                                                                      │ holds
+                                                                      ▼
+                                       app key  (32 random bytes)
+                                                                      │ seals
+                                                                      ▼
+                                       each vault's key file  (ChaCha20-Poly1305)
+                                                                      │ holds
+                                                                      ▼
+                                       vault key  (32 random bytes)
+                                                                      │ BLAKE3 key derivation
+                             ┌────────────────────────┬───────────────┴──────────────┐
+                             ▼                        ▼                              ▼
+                     database keys          sidecar keys                    sharing key
+                      (SQLCipher)     (per-file metadata, sealed)
+                                                      │ each seals
+                                                      ▼
+                                       each file's own random password
+                                                      │ encrypts
+                                                      ▼
+                                       the stored file (age or AES Crypt)</code></pre>
+  <ul>
+    <li>
+      <strong>Argon2id runs once, on the password only.</strong> Everything below it starts from
+      a random 32-byte value, so it uses fast BLAKE3 key derivation; there is nothing to guess.
+    </li>
+    <li>
+      <strong>The key box is an age file</strong> because adding a recovery phrase or spare key
+      has to seal the box to it without that secret being present. That needs a public key.
+    </li>
+    <li>
+      <strong>Every key file below the box is a salted seal</strong>: a fresh 16-byte salt gives
+      each file a key of its own, so no key ever seals two messages.
+    </li>
+    <li>
+      <strong>Each stored file has its own random password.</strong> Copying one file's password
+      exposes that file only.
+    </li>
+  </ul>
+
+  <h2>Where each format is used</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">What</th><th scope="col">Format</th><th scope="col">Why</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Stored files, default</td><td>age with a passphrase (the file's own password)</td><td>Symmetric; opens with stock <code>age -d</code></td></tr>
+        <tr><td>Stored files, other choices</td><td>AES Crypt v3, or age post-quantum</td><td>Same strength tier. AES Crypt is AES-256 end to end; post-quantum age is for key groups</td></tr>
+        <tr><td>Key box</td><td>age post-quantum, one stanza per way in</td><td>Must seal to a new way in without its secret</td></tr>
+        <tr><td>Vault recovery key</td><td>age post-quantum</td><td>Sealed to the recovery phrase's public half</td></tr>
+        <tr><td>Security log, for a vault that is not open</td><td>age post-quantum</td><td>Written while the vault is locked, so only its public half is at hand</td></tr>
+        <tr><td>Vault key files and metadata sidecars</td><td>ChaCha20-Poly1305 salted seal, bound to kind and place</td><td>The app holds the key; a sidecar moved to another file does not open</td></tr>
+        <tr><td>Every database</td><td>SQLCipher with a raw 32-byte key</td><td>Random key, nothing to stretch</td></tr>
+        <tr><td>Credential export</td><td>KDBX 4 (KeePass), Bitwarden or Proton Pass, always encrypted</td><td>Your keys, in a password manager you already use</td></tr>
+        <tr><td>Update signatures</td><td>Ed25519 and SLH-DSA, both must pass</td><td>A forger must break both; SLH-DSA rests only on hash functions</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <strong>No accidental downgrades.</strong> Every format has a strength tier. Moving a file to
+    a weaker one takes an explicit confirmation, is logged, and is refused in a Strict vault.
+  </p>
+  <p>
+    <strong>A note on age's file key.</strong> Every age file, whatever wraps it, encrypts its
+    contents under a random 128-bit file key, as the age format specifies. The post-quantum key
+    exchange protects how that key is wrapped; it does not change the key's size.
+  </p>
+
+  <h2>Sharing a file</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Sent with</th><th scope="col">Format</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>A password</td><td>age with a passphrase, or AES Crypt v3, under a fresh random share password that is never stored</td></tr>
+        <tr><td>Someone's age key</td><td>age post-quantum (<code>age1pq1…</code> recipients)</td></tr>
+        <tr><td>Someone's OpenPGP key</td><td>OpenPGP with post-quantum keys only (ML-KEM-768 + X25519, RFC 9980)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Classic X25519 age keys, SSH keys and classic OpenPGP keys are retired as share targets,
+    because a message recorded today could be opened by a future quantum computer. A share never
+    carries a stored file's key, its id or a path on your disk.
+  </p>
+</Base>

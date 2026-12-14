@@ -1,0 +1,60 @@
+---
+import "../styles/site.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = "Quantum Redoubt is an encrypted file vault that keeps your files in open, documented formats you can open without it." } = Astro.props;
+const fullTitle = title ? `${title} · Quantum Redoubt` : "Quantum Redoubt: an encrypted file vault";
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/download", label: "Download" },
+  { href: "/docs", label: "Docs" },
+];
+const current = (href: string) =>
+  href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta name="color-scheme" content="light dark" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="/">
+          <img src="/logo.svg" alt="" width="32" height="32" />
+          <span>Quantum Redoubt</span>
+        </a>
+        <nav aria-label="Site">
+          <ul>
+            {nav.map((n) => (
+              <li><a href={n.href} aria-current={current(n.href) ? "page" : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          Quantum Redoubt is open source under MIT or Apache-2.0. It is in development and not yet
+          released.
+        </p>
+        <p>This site sets no cookies, runs no scripts and loads nothing from anyone else.</p>
+      </div>
+    </footer>
+  </body>
+</html>
