@@ -10,8 +10,8 @@ npm run dev      # http://localhost:4321
 npm run build    # writes dist/
 ```
 
-Cloudflare Pages builds it from this repository: build command `npm run build`,
-output directory `dist`, Node version from `.nvmrc`.
+Cloudflare (Workers static assets, `wrangler.jsonc`) builds it from this repository: build command `npm run build`,
+deploy command `npx wrangler deploy`, Node version from `.nvmrc`.
 
 Installers are not hosted here: they go on the app's GitHub Releases, and the
 download page links to them.
