@@ -30,7 +30,7 @@ import Base from "../../layouts/Base.astro";
   <pre><code>age --decrypt --output report.pdf data.age</code></pre>
   <p>
     For many files, or with no terminal, the <code>batchpass</code> plugin that ships with
-    <code>age</code> 1.3 and later reads the passphrase from the environment:
+    <code>age</code> 1.3 and later reads the scrypt passphrase from the environment:
   </p>
   <pre><code>AGE_PASSPHRASE="$(cat password.txt)" age --decrypt -j batchpass --output report.pdf data.age</code></pre>
 
