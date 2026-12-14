@@ -30,7 +30,7 @@ import Base from "../../layouts/Base.astro";
   <pre><code>age --decrypt --output report.pdf data.age</code></pre>
   <p>
     For many files, or with no terminal, the <code>batchpass</code> plugin that ships with
-    <code>age</code> 1.3 and later reads the scrypt passphrase from the environment:
+    <code>age</code> 1.3.0 and later reads the scrypt passphrase from the environment:
   </p>
   <pre><code>AGE_PASSPHRASE="$(cat password.txt)" age --decrypt -j batchpass --output report.pdf data.age</code></pre>
 
@@ -51,7 +51,7 @@ import Base from "../../layouts/Base.astro";
   <h3>Sealed to a post-quantum key</h3>
   <p>
     A file sealed to an age post-quantum key (for example, one in a key group) opens with
-    <code>age</code> 1.3.2 or later and that key as an identity file:
+    <code>age</code> 1.3.0 or later and that key as an identity file:
   </p>
   <pre><code>age --decrypt --identity group-key.txt --output report.pdf data.age</code></pre>
 
@@ -76,7 +76,7 @@ import Base from "../../layouts/Base.astro";
   <h2>What these tools cannot do</h2>
   <ul>
     <li>
-      An <code>age</code> older than 1.3.2 cannot open post-quantum files, including the key box.
+      An <code>age</code> older than 1.3.0 (December 2025, the release that added post-quantum keys) cannot open post-quantum files, including the key box.
       Use a current release.
     </li>
     <li>
