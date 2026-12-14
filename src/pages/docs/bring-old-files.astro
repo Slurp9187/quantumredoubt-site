@@ -38,7 +38,7 @@ import Base from "../../layouts/Base.astro";
       </thead>
       <tbody>
         <tr><td>AES Crypt, versions 0 to 3</td><td>Opened with its password; versions 0 to 2 come in as version 3 or your chosen format</td></tr>
-        <tr><td>age: passphrase, X25519, SSH or post-quantum keys</td><td>Opened with its passphrase or key and re-keyed; many old age files can be re-encrypted in one batch</td></tr>
+        <tr><td>age: passphrase, X25519, SSH (Ed25519) or post-quantum keys</td><td>Opened with its passphrase or key and re-keyed under a fresh key. Files sent to classic X25519 or SSH keys, which a future quantum computer could open, always leave that form behind. Many old age files can be re-encrypted in one batch</td></tr>
         <tr><td>Password-protected ZIP and 7z</td><td>Opened with the password and stored under a fresh key, or kept as they are</td></tr>
         <tr><td>Password-protected Microsoft Office (MSO) and OpenDocument (ODF) files, including Office 97–2003</td><td>Re-sealed in current MSO or ODF encryption, stored under a fresh key, or kept exactly as they were</td></tr>
         <tr><td>OpenPGP (PGP or GnuPG) files, sealed to a password or to one of your OpenPGP keys</td><td>Opened and stored under a fresh key, or kept as they are</td></tr>
