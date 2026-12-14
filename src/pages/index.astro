@@ -74,8 +74,8 @@ import Base from "../layouts/Base.astro";
       <strong>Files at rest use symmetric encryption</strong> with a random key per file: age with its
       scrypt passphrase recipient (ChaCha20-Poly1305) by default, or AES-256 through AES Crypt.
       Each file's password is <strong>256 bits from the operating system's secure random
-      generator</strong>, never a phrase someone chose, written as a Bech32m string with a
-      checksum so a mistyped character is caught. The best known quantum attack on symmetric
+      generator</strong>, never a phrase someone chose, written as a Bech32m string (<code>QRD-1…</code>)
+      with a checksum so a mistyped character is caught. The best known quantum attack on symmetric
       ciphers only halves their effective key length, which leaves these keys out of practical
       reach.
     </li>
