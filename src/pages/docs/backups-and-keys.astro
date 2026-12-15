@@ -104,8 +104,8 @@ import Base from "../../layouts/Base.astro";
 
   <h2>Syncing between devices</h2>
   <p>
-    The app does not sync anything itself. If you keep a library in a folder your own sync service
-    copies between devices, two devices can change it at the same time. When the service leaves a
+    The app does not sync anything itself. It works with the sync service you already use, such as
+    OneDrive or Dropbox: keep a library in a folder that service copies between your devices. Then two devices can change it at the same time. When the service leaves a
     conflict copy, the app settles the cases that are safe by rule and tells you once, and lists
     the rest with Keep, Use the other copy or Keep both. Folder changes made on two devices are
     merged, and a key change made on another device can be merged into the key in use. The app
